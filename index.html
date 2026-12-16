@@ -143,6 +143,18 @@
     color:var(--accent);font-size:.8rem;font-weight:600;letter-spacing:.04em;
   }
 
+  /* Statly card — Statly's own mark + Inter */
+  .card-statly{font-family:var(--sans)}
+  .card-statly h3 .brand-row{display:flex;align-items:center;gap:.55rem;color:var(--ink);font-weight:700}
+  .card-statly h3 .brand-row svg{flex:none}
+  .statly-link{
+    align-self:flex-start;
+    background:#285cff;color:#fff;font-family:var(--sans);font-weight:600;
+    font-size:.88rem;padding:.55rem 1rem;border-radius:9px;text-decoration:none;
+    transition:background .25s;
+  }
+  .statly-link:hover{background:#1d4fd7}
+
   /* ── Skills ──────────────────────────────────────── */
   .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.75rem}
   .chip{
@@ -194,6 +206,10 @@
     .btn:hover,.card:hover{transform:none}
   }
   a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-top:2rem}
+  .num{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:1rem 1.25rem}
+  .num b{display:block;font-size:2rem;line-height:1.1;color:var(--ink)}
+  .num span{color:var(--muted);font-size:.85rem}
 </style>
 </head>
 <body>
@@ -244,6 +260,12 @@
     <div class="prose reveal">
       <p>Finance-sector online marketing specialist, based in Prague. I cover the full funnel: campaigns on Google Ads and Meta Ads, email in Mailchimp and HubSpot, research in Semrush, and measurement in Google Analytics and Tag Manager. Design in Illustrator and InDesign keeps the look consistent. <strong>Open to the next finance-sector role.</strong> Originally from Slovakia; English and Slovak.</p>
     </div>
+    <div class="nums reveal">
+      <div class="num"><b>2,441</b><span>materials sent, 2019–2026</span></div>
+      <div class="num"><b>573</b><span>peak year (2025)</span></div>
+      <div class="num"><b>318</b><span>annual average, 2022–24</span></div>
+      <div class="num"><b>13×</b><span>growth, 2019 → 2025</span></div>
+    </div>
   </div>
 </section>
 
@@ -252,6 +274,12 @@
     <p class="section-label reveal">02 — Work</p>
     <h2 class="reveal">Things I’ve built</h2>
     <div class="cards">
+      <article class="card card-statly reveal">
+        <h3><span class="brand-row"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#285cff"/><g stroke="white" stroke-width="4.3" stroke-linecap="round"><path d="M9 25l2-7m5 7 4-14m3 14 2.8-10"/></g></svg>Statly</span></h3>
+        <p>The analytics tool I built: one local dashboard that can integrate any platform — on-site reporting with an option to export all data.</p>
+        <a class="statly-link" href="https://statly-demo.captivatingbaron2.chatgpt.site/" target="_blank" rel="noopener">Open live demo ↗</a>
+        <span class="tag">Analytics tool</span>
+      </article>
       <article class="card reveal">
         <h3>Investment campaigns</h3>
         <p>Ad campaigns for investment funds and asset managers — creative, targeting, and measurement across Google and Meta.</p>
