@@ -261,10 +261,10 @@
       <p>Finance-sector online marketing specialist, based in Prague. I cover the full funnel: campaigns on Google Ads and Meta Ads, email in Mailchimp and HubSpot, research in Semrush, and measurement in Google Analytics and Tag Manager. Design in Illustrator and InDesign keeps the look consistent. <strong>Open to the next finance-sector role.</strong> Originally from Slovakia; English and Slovak.</p>
     </div>
     <div class="nums reveal">
-      <div class="num"><b>2,444</b><span>materials sent, 2019–2026</span></div>
-      <div class="num"><b>573</b><span>peak year (2025)</span></div>
+      <div class="num"><b>2,926</b><span>materials sent, 2019–2026</span></div>
+      <div class="num"><b>977</b><span>peak year (2026)</span></div>
       <div class="num"><b>318</b><span>annual average, 2022–24</span></div>
-      <div class="num"><b>13×</b><span>growth, 2019 → 2025</span></div>
+      <div class="num"><b>13.7×</b><span>growth, 2019 → 2025</span></div>
     </div>
   </div>
 </section>
@@ -340,7 +340,7 @@
   // Only public figures are shared with the portfolio. Keep the HTML as an offline fallback.
   const cards = document.querySelectorAll('#about .nums .num');
   const publicKey = 'worklog.portfolio.v1';
-  let revision = 0;
+  let revision = 2; // The HTML includes revision 3. Ignore older cached figures.
   function showFigures(data) {
     if (!data || !Number.isSafeInteger(data.revision) || data.revision <= revision) return;
     if (![data.total, data.peak, data.average].every(n => Number.isSafeInteger(n) && n > 0) ||
