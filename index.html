@@ -261,7 +261,7 @@
       <p>Finance-sector online marketing specialist, based in Prague. I cover the full funnel: campaigns on Google Ads and Meta Ads, email in Mailchimp and HubSpot, research in Semrush, and measurement in Google Analytics and Tag Manager. Design in Illustrator and InDesign keeps the look consistent. <strong>Open to the next finance-sector role.</strong> Originally from Slovakia; English and Slovak.</p>
     </div>
     <div class="nums reveal">
-      <div class="num"><b>2,441</b><span>materials sent, 2019–2026</span></div>
+      <div class="num"><b>2,444</b><span>materials sent, 2019–2026</span></div>
       <div class="num"><b>573</b><span>peak year (2025)</span></div>
       <div class="num"><b>318</b><span>annual average, 2022–24</span></div>
       <div class="num"><b>13×</b><span>growth, 2019 → 2025</span></div>
@@ -337,6 +337,42 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+  // Only public figures are shared with the portfolio. Keep the HTML as an offline fallback.
+  const cards = document.querySelectorAll('#about .nums .num');
+  const publicKey = 'worklog.portfolio.v1';
+  let revision = 0;
+  function showFigures(data) {
+    if (!data || !Number.isSafeInteger(data.revision) || data.revision <= revision) return;
+    if (![data.total, data.peak, data.average].every(n => Number.isSafeInteger(n) && n > 0) ||
+        ![data.firstYear, data.lastYear, data.peakYear].every(y => Number.isInteger(y) && y >= 1000 && y <= 9999) ||
+        !(data.firstYear <= data.peakYear && data.peakYear <= data.lastYear) ||
+        data.peak > data.total || !Number.isFinite(data.growth) || data.growth < 0) return;
+    revision = data.revision;
+    const values = [data.total, data.peak, data.average, data.growth];
+    cards.forEach((card, i) => {
+      card.querySelector('b').textContent = values[i].toLocaleString('en-US') + (i === 3 ? '×' : '');
+    });
+    cards[0].querySelector('span').textContent = 'materials sent, ' + data.firstYear + '–' + data.lastYear;
+    cards[1].querySelector('span').textContent = 'peak year (' + data.peakYear + ')';
+  }
+
+  function refreshFigures() {
+    if (document.hidden) return;
+    const minute = Math.floor(Date.now() / 60000);
+    fetch('/marketing-worklog/portfolio-stats.json?v=' + minute, {cache:'no-store'})
+      .then(response => response.ok ? response.json() : null)
+      .then(showFigures)
+      .catch(() => {}); // Keep the last good figures during a network failure.
+  }
+  function showPublishedCopy() {
+    try { showFigures(JSON.parse(localStorage.getItem(publicKey))); } catch {}
+  }
+  addEventListener('storage', e => { if (e.key === publicKey) showPublishedCopy(); });
+  document.addEventListener('visibilitychange', refreshFigures);
+  showPublishedCopy();
+  refreshFigures();
+  setInterval(refreshFigures, 60000);
+
   // Nav border on scroll
   const nav = document.getElementById('nav');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), {passive:true});
